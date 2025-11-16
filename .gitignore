@@ -1,0 +1,50 @@
+# Framer tracking and configuration files
+.framer/
+framer.config.js
+.framerrc
+.framer/
+
+# Framer build artifacts
+.framer-build/
+.framer-cache/
+
+# Framer analytics
+*.framer-analytics
+framer-analytics.json
+
+# Framer metadata
+.framer-metadata/
+framer-metadata.json
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+*.min.js
+*.min.css
+
+# Logs
+logs/
+*.log
+

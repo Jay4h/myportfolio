@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- ✨ Built with Framer • https://www.framer.com/ -->
 <html lang="en">
 
 <head>
@@ -11,7 +10,8 @@
 
     <!-- End of headStart -->
     <meta name="viewport" content="width=device-width">
-    <meta name="generator" content="Framer 04b9457">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="framer-tracking" content="disabled">
     <title>Jay Thakkar portfolio website</title>
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -2774,8 +2774,6 @@
 </head>
 
 <body>
-    <script async src="https://events.framer.com/script?v=2"
-        data-fid="9a03f07c3fe8301361b2cae7402728d47cd920389a460691b2794eca31a7554d" data-no-nt></script>
     <!-- Start of bodyStart -->
 
     <!-- End of bodyStart -->
@@ -3595,7 +3593,7 @@
                                         </a><!--/$--></div>
                                     <div class="framer-133osdz-container"><!--$--><a
                                             class="framer-XqOuY framer-zj16V framer-408x98 framer-v-1wflcim framer-up5tve"
-                                            data-framer-name="Footer" href="https://www.framer.com?via=nick404"
+                                            data-framer-name="Footer" href="#"
                                             target="_blank" rel="noopener">
                                             <div class="framer-y9traj" data-framer-name="Highlight"
                                                 style="background-color:var(--token-62adb578-f427-4c6c-a97c-f6c6023eb39c, rgb(255, 255, 255))">
@@ -3831,7 +3829,7 @@
                                         </a><!--/$--></div>
                                     <div class="framer-133osdz-container"><!--$--><a
                                             class="framer-XqOuY framer-zj16V framer-408x98 framer-v-1wflcim framer-up5tve"
-                                            data-framer-name="Footer" href="https://www.framer.com?via=nick404"
+                                            data-framer-name="Footer" href="#"
                                             target="_blank" rel="noopener">
                                             <div class="framer-y9traj" data-framer-name="Highlight"
                                                 style="background-color:var(--token-62adb578-f427-4c6c-a97c-f6c6023eb39c, rgb(255, 255, 255))">
@@ -4067,7 +4065,7 @@
                                         </a><!--/$--></div>
                                     <div class="framer-133osdz-container"><!--$--><a
                                             class="framer-XqOuY framer-zj16V framer-408x98 framer-v-1wflcim framer-up5tve"
-                                            data-framer-name="Footer" href="https://www.framer.com?via=nick404"
+                                            data-framer-name="Footer" href="#"
                                             target="_blank" rel="noopener">
                                             <div class="framer-y9traj" data-framer-name="Highlight"
                                                 style="background-color:var(--token-62adb578-f427-4c6c-a97c-f6c6023eb39c, rgb(255, 255, 255))">
@@ -4182,6 +4180,43 @@
                     document.title = desiredTitle;
                 }
             }, 100);
+        })();
+    </script>
+    <script>
+        // Block Framer tracking and analytics
+        (function() {
+            // Block requests to Framer tracking domains
+            const originalFetch = window.fetch;
+            window.fetch = function(...args) {
+                const url = args[0];
+                if (typeof url === 'string' && (url.includes('events.framer.com') || url.includes('framer.com/script'))) {
+                    return Promise.reject(new Error('Blocked Framer tracking'));
+                }
+                return originalFetch.apply(this, args);
+            };
+            
+            // Block XMLHttpRequest to Framer domains
+            const originalOpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+                if (typeof url === 'string' && (url.includes('events.framer.com') || url.includes('framer.com/script'))) {
+                    return;
+                }
+                return originalOpen.apply(this, [method, url, ...rest]);
+            };
+            
+            // Block script tags from loading Framer tracking
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeName === 'SCRIPT' && node.src) {
+                            if (node.src.includes('events.framer.com') || node.src.includes('framer.com/script')) {
+                                node.remove();
+                            }
+                        }
+                    });
+                });
+            });
+            observer.observe(document.head, { childList: true, subtree: true });
         })();
     </script>
     <script>
